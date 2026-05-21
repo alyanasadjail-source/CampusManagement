@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Event Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="/images/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="images/icon.png" alt="ZPPSU Logo" class="nav-logo">
+                <span>MainZppsu_Events</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#events" class="nav-link" data-page="events">Events</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">Dashboard</a>
+                <a href="#announcements" class="nav-link" data-page="announcements">Announcements</a>
+                <a href="#admin" class="nav-link" data-page="admin" id="adminLink" class="hidden">Admin</a>
+                <div class="nav-auth" id="navAuth">
+                    <button class="btn btn-primary btn-sm" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div class="user-menu" id="userMenu" class="hidden">
+                        <div class="user-info-nav">
+                            <i class="fas fa-user"></i>
+                            <span id="navUserName">User</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <a href="#dashboard" data-page="dashboard">My Dashboard</a>
+                            <a href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero hero-background">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to Campus Event Management</h1>
+                    <p class="hero-subtitle">Discover, register, and manage campus events with ease</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateToPage('events')">
+                            <i class="fas fa-calendar"></i> Browse Events
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateToPage('dashboard')">
+                            <i class="fas fa-user"></i> My Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features">
+                <h2 class="section-title">Platform Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3>Event Registration</h3>
+                        <p>Easy registration for all campus events with instant confirmation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h3>QR Check-in</h3>
+                        <p>Quick and secure attendance tracking with QR code scanning</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Announcements</h3>
+                        <p>Stay updated with latest event announcements and notifications</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Feedback System</h3>
+                        <p>Share your experience and help improve future events</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Certificates</h3>
+                        <p>Generate participation certificates for attended events</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Calendar View</h3>
+                        <p>Visual calendar interface for better event planning</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Events Preview -->
+            <section class="upcoming-events">
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="events-preview" id="homeEventsPreview">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Events Page -->
+        <section id="events" class="page">
+            <div class="page-header">
+                <h1>Events</h1>
+                <div class="page-actions">
+                    <div class="search-bar">
+                        <input type="text" id="eventSearch" placeholder="Search events...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <select id="eventFilter" class="filter-select" aria-label="Filter events">
+                        <option value="all">All Events</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                        <option value="registered">Registered</option>
+                    </select>
+                </div>
+            </div>
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Event Details Page -->
+        <section id="event-details" class="page">
+            <div class="event-details-container" id="eventDetailsContainer">
+                <!-- Event details will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1>My Dashboard</h1>
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="userName">Student Name</h3>
+                            <p id="userEmail">student@campus.edu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="registeredCount">0</h3>
+                            <p>Registered Events</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="attendedCount">0</h3>
+                            <p>Attended Events</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="certificatesCount">0</h3>
+                            <p>Certificates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="feedbackCount">0</h3>
+                            <p>Feedback Given</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- My Events -->
+                <div class="dashboard-section">
+                    <h2>My Registered Events</h2>
+                    <div class="my-events" id="myEvents">
+                        <!-- Registered events will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements Page -->
+        <section id="announcements" class="page">
+            <div class="page-header">
+                <h1>Announcements</h1>
+                <button class="btn btn-primary" id="markAllReadBtn">
+                    <i class="fas fa-check-double"></i> Mark All Read
+                </button>
+            </div>
+            <div class="announcements-container" id="announcementsContainer">
+                <!-- Announcements will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="page">
+            <div class="admin-header">
+                <h1>Admin Dashboard</h1>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="showCreateEventForm()">
+                        <i class="fas fa-plus"></i> Create Event
+                    </button>
+                    <button class="btn btn-secondary" onclick="showCreateAnnouncementForm()">
+                        <i class="fas fa-bullhorn"></i> Create Announcement
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalEvents">0</h3>
+                        <p>Total Events</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRegistrations">0</h3>
+                        <p>Total Registrations</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalAttendance">0</h3>
+                        <p>Total Attendance</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalFeedback">0</h3>
+                        <p>Total Feedback</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="events-manage">Manage Events</button>
+                <button class="tab-btn" data-tab="registrations">Registrations</button>
+                <button class="tab-btn" data-tab="attendance">Attendance</button>
+                <button class="tab-btn" data-tab="feedback-manage">Feedback</button>
+            </div>
+
+            <!-- Admin Tab Content -->
+            <div class="admin-content">
+                <div class="tab-content active" id="events-manage">
+                    <div class="manage-events" id="manageEvents">
+                        <!-- Events management will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="tab-content" id="registrations">
+                    <div class="registrations-list" id="registrationsList">
+                        <!-- Registrations will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="tab-content" id="attendance">
+                    <div class="attendance-section">
+                        <h3>QR Code Scanner for Attendance</h3>
+                        <div class="qr-scanner">
+                            <div id="qrScannerContainer">
+                                <div class="scanner-placeholder">
+                                    <i class="fas fa-qrcode"></i>
+                                    <p>Click to start QR scanner</p>
+                                    <button class="btn btn-primary" onclick="startQRScanner()">Start Scanner</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="attendance-list" id="attendanceList">
+                            <!-- Attendance records will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="feedback-manage">
+                    <div class="feedback-list" id="feedbackList">
+                        <!-- Feedback will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar View -->
+        <section id="calendar" class="page">
+            <div class="calendar-header">
+                <h1>Event Calendar</h1>
+                <div class="calendar-controls">
+                    <button class="btn btn-secondary" id="prevMonth" aria-label="Previous month">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span id="currentMonth">November 2024</span>
+                    <button class="btn btn-secondary" id="nextMonth" aria-label="Next month">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModalOverlay">
+        <div class="modal login-modal" id="loginModal">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login to Campus Events</h2>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Username</label>
+                        <input type="text" id="loginEmail" name="email" required placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal Title</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer">
+        <!-- Notifications will appear here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
